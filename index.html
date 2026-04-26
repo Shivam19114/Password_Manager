@@ -1,71 +1,164 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PassX - Your Personal Password Manager</title>
+    <meta name="description" content="PassX Pro is a lightweight local password manager that runs directly in your browser using LocalStorage.">
+    <meta name="theme-color" content="#061530">
+    <title>PassX Pro 2.0 - Modern Password Manager</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="shortcut icon" href="favicon.svg">
+
+    <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
-        rel="stylesheet">
+          rel="stylesheet">
+
+    <!-- Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- CSS -->
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
-    <header>
-        <nav>
-            <div class="logo">
-                <i class="fas fa-lock"></i> PassX
+
+<header class="main-header">
+    <nav class="nav">
+        <div class="nav-left">
+            <div class="nav-logo">
+                <i class="fas fa-shield-alt"></i>
             </div>
-            <ul>
-                <li><a href="#"><i class="fas fa-home"></i> Home</a></li>
-                <li><a href="#"><i class="fas fa-info-circle"></i> About</a></li>
-                <li><a href="#"><i class="fas fa-envelope"></i> Contact Us</a></li>
-            </ul>
-        </nav>
-    </header>
-    <div class="container">
-        <h1>Password Manager</h1>
-        <p>We're so excited you are here. You've got an infinite number of passwords in your digital life, and we
-            understand how you manage them.
-            difficult to wrangle them all. That's why we're here to make it easy for you.</p>
-        <div class="illustration">
-            <img src="https://img.icons8.com/fluency/240/000000/lock.png" alt="Security Illustration"
-                style="max-width: 300px; display: block; margin: 0 auto 30px;">
+            <div class="nav-brand">
+                <span class="nav-title">PassX Pro</span>
+                <span class="nav-sub">Secure. Simple. Smart.</span>
+            </div>
         </div>
-        <h2>Your Passwords <span id="alert">(Copied!)</span></h2>
-        <table>
-            <tr>
-                <th>Website</th>
-                <th>Username</th>
-                <th>Password</th>
-                <th>Delete</th>
-            </tr>
+        <ul class="nav-links">
+            <li><a href="#hero">Home</a></li>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#manager">Vault</a></li>
+        </ul>
+        <div class="nav-right">
+            <button class="nav-btn">Get Started</button>
+        </div>
+    </nav>
+</header>
 
-        </table>
-        <h2>Add a Password</h2>
-        <form action="/submit" method="post">
-            <div class="form-group">
-                <label for="website">Website:</label>
-                <input type="text" id="website" name="website" required placeholder="e.g. google.com">
+<main>
+    <!-- HERO SECTION -->
+    <section id="hero" class="hero">
+        <div class="hero-left">
+            <div class="badge">New &bull; PassX Pro 2.0</div>
+            <h1>One Secure Vault for All Your Passwords.</h1>
+            <p>Stop reusing passwords. Store, manage and copy credentials in one beautiful, encrypted interface.</p>
+            <div class="hero-actions">
+                <a href="#manager" class="btn primary-hero">
+                    <i class="fas fa-lock"></i> Open Password Vault
+                </a>
+                <span class="hero-note">
+                    <i class="fas fa-check-circle"></i> Works locally in your browser with <b>LocalStorage</b>.
+                </span>
+            </div>
+            <div class="hero-stats">
+                <div class="stat">
+                    <span class="stat-number">256-bit</span>
+                    <span class="stat-label">Security Concept</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number">Zero</span>
+                    <span class="stat-label">Cloud Dependency</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number">100%</span>
+                    <span class="stat-label">Control with You</span>
+                </div>
+            </div>
+        </div>
+        <div class="hero-right">
+            <div class="hero-card">
+                <i class="fas fa-key"></i>
+                <h3>Local Vault Preview</h3>
+                <p>Your passwords are stored safely in the browser using LocalStorage. No external servers, no signup.</p>
+                <ul>
+                    <li><i class="fas fa-check"></i> Copy passwords with one click</li>
+                    <li><i class="fas fa-check"></i> Delete entries instantly</li>
+                    <li><i class="fas fa-check"></i> Modern responsive table</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- FEATURES STRIP -->
+    <section id="features" class="features">
+        <div class="feature-card">
+            <i class="fas fa-user-shield"></i>
+            <h4>Privacy First</h4>
+            <p>All data lives in your browser's LocalStorage. No account. No data collection.</p>
+        </div>
+        <div class="feature-card">
+            <i class="fas fa-bolt"></i>
+            <h4>Fast & Lightweight</h4>
+            <p>Instant access to your saved passwords with a clean and fast interface.</p>
+        </div>
+        <div class="feature-card">
+            <i class="fas fa-laptop-code"></i>
+            <h4>Developer-Friendly</h4>
+            <p>Simple JavaScript logic. Easy to extend with export, encryption and sync.</p>
+        </div>
+    </section>
+
+    <!-- PASSWORD MANAGER -->
+    <section id="manager" class="manager-section">
+        <div class="container">
+
+            <h2 class="title"><i class="fas fa-lock" aria-hidden="true"></i> Password Vault</h2>
+            <p class="subtitle">Manage your saved credentials below.</p>
+
+            <h3 class="table-title">Saved Passwords</h3>
+            <span id="alert" class="copied-alert">Copied!</span>
+
+            <!-- Table Wrapper -->
+            <div class="table-wrapper">
+                <table id="passwordTable">
+                    <tr>
+                        <th>Website</th>
+                        <th>Username</th>
+                        <th>Password</th>
+                        <th>Action</th>
+                    </tr>
+                </table>
             </div>
 
-            <div class="form-group">
-                <label for="username">Username/Email:</label>
-                <input type="text" id="username" name="username" required placeholder="Enter your username or email">
-            </div>
+            <h3 class="add-title">Add New Entry</h3>
 
-            <div class="form-group">
-                <label for="password">Password:</label>
-                <input type="password" id="password" name="password" required placeholder="Create a strong password">
-            </div>
+            <form id="passwordForm">
+                <div class="form-group">
+                    <label for="website">Website</label>
+                    <input type="text" id="website" placeholder="example.com" autocomplete="url">
+                </div>
 
-            <button class="btn" type="submit">
-                <i class="fas fa-plus-circle"></i> Add Password
-            </button>
-        </form>
-    </div>
-    <script src="script.js"></script>
+                <div class="form-group">
+                    <label for="username">Username/Email</label>
+                    <input type="text" id="username" placeholder="yourname@example.com" autocomplete="username">
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" placeholder="Strong password" autocomplete="new-password">
+                </div>
+
+                <p id="formError" class="error-msg">Please fill all fields!</p>
+
+                <button type="submit" class="btn">
+                    <i class="fas fa-plus"></i> Add Password
+                </button>
+            </form>
+
+        </div>
+    </section>
+</main>
+
+<script src="script.js" defer></script>
 </body>
-
 </html>

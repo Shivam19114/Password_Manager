@@ -1,94 +1,85 @@
 function maskPassword(pass) {
-    let str = ""
-    for (let index = 0; index < pass.length; index++) {
-        str += "*"
-    }
-    return str
+    return "*".repeat(pass.length);
 }
 
 function copyText(txt) {
-    navigator.clipboard.writeText(txt).then(
-        () => {
-            /* clipboard successfully set */
-            document.getElementById("alert").style.display = "inline"
-            setTimeout(() => {
-                document.getElementById("alert").style.display = "none"
-            }, 2000);
+    const showCopyAlert = () => {
+        const alertBox = document.getElementById("alert");
+        alertBox.style.display = "inline";
+        setTimeout(() => alertBox.style.display = "none", 1500);
+    };
 
-        },
-        () => {
-            /* clipboard write failed */
-            alert("Clipboard copying failed")
-        },
-    );
+    if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(txt).then(showCopyAlert).catch(() => {
+            window.prompt("Copy this text:", txt);
+        });
+        return;
+    }
+
+    window.prompt("Copy this text:", txt);
 }
 
-const deletePassword = (website) => {
-    if (confirm(`Are you sure you want to delete ${website}'s password?`)) {
-        let data = localStorage.getItem("passwords")
-        let arr = JSON.parse(data);
-        arr = arr.filter((e) => {
-            return e.website != website
-        })
-        localStorage.setItem("passwords", JSON.stringify(arr))
-        alert(`Your ${website}'s password is Successfully deleted`)
-        showPasswords()
+function deletePassword(website) {
+    if (confirm(`Delete password for ${website}?`)) {
+        let arr = JSON.parse(localStorage.getItem("passwords")) || [];
+        arr = arr.filter(e => e.website !== website);
+        localStorage.setItem("passwords", JSON.stringify(arr));
+        showPasswords();
     }
-
 }
 
-const showPasswords = () => {
-    let tb = document.querySelector("table")
-    let data = localStorage.getItem("passwords")
-    if (data == null || JSON.parse(data).length == 0) {
-        tb.innerHTML = "No Data To Show"
-    }
-    else {
-        tb.innerHTML = `<tr>
-        <th>Website</th>
-        <th>Username</th>
-        <th>Password</th>
-        <th>Delete</th>
-    </tr> `
-        let arr = JSON.parse(data);
-        let str = ""
-        for (let index = 0; index < arr.length; index++) {
-            const element = arr[index];
+function showPasswords() {
+    const table = document.getElementById("passwordTable");
+    let data = JSON.parse(localStorage.getItem("passwords"));
 
-            str += `<tr>
-    <td>${element.website} <img onclick="copyText('${element.website}')" src="./copy.svg" alt="Copy Button" width="10" width="10" height="10">
-    </td>
-    <td>${element.username} <img onclick="copyText('${element.username}')" src="./copy.svg" alt="Copy Button" width="10" width="10" height="10">
-    </td>
-    <td>${maskPassword(element.password)} <img onclick="copyText('${element.password}')" src="./copy.svg" alt="Copy Button" width="10" width="10" height="10">
-    </td>
-    <td><button class="btnsm" onclick="deletePassword('${element.website}')">Delete</button></td>
-        </tr>`
-        }
-        tb.innerHTML = tb.innerHTML + str
-
+    if (!data || data.length === 0) {
+        table.innerHTML = "<tr><td colspan='4' style='text-align:center;padding:15px;'>No saved passwords</td></tr>";
+        return;
     }
-    website.value = ""
-    username.value = ""
-    password.value = ""
+
+    table.innerHTML = `
+        <tr>
+            <th>Website</th>
+            <th>Username</th>
+            <th>Password</th>
+            <th>Action</th>
+        </tr>`;
+
+    data.forEach(item => {
+        table.innerHTML += `
+        <tr>
+            <td>${item.website} <img src="./copy.svg" width="14" onclick="copyText('${item.website}')"></td>
+            <td>${item.username} <img src="./copy.svg" width="14" onclick="copyText('${item.username}')"></td>
+            <td>${maskPassword(item.password)} <img src="./copy.svg" width="14" onclick="copyText('${item.password}')"></td>
+            <td><button class="btnsm" onclick="deletePassword('${item.website}')">Delete</button></td>
+        </tr>`;
+    });
 }
 
 showPasswords();
-document.querySelector(".btn").addEventListener("click", function (e) {
+
+// Form Submit Handler
+document.getElementById("passwordForm").addEventListener("submit", function (e) {
     e.preventDefault();
-    console.log("Button clicked!");
-    console.log(username.value, password.value);
-    let passwords = localStorage.getItem("passwords");
-    console.log(passwords);
-    if (!passwords) {
-        let json = [];
-        json.push({ website: website.value, username: username.value, password: password.value });
-        localStorage.setItem("passwords", JSON.stringify(json));
+
+    const site = website.value.trim();
+    const user = username.value.trim();
+    const pass = password.value.trim();
+    const error = document.getElementById("formError");
+
+    if (!site || !user || !pass) {
+        error.style.display = "block";
+        return;
     }
-    else {
-        let json = JSON.parse(localStorage.getItem("passwords"));
-        json.push({ website: website.value, username: username.value, password: password.value });
-        localStorage.setItem("passwords", JSON.stringify(json));
-    }
+    error.style.display = "none";
+
+    let arr = JSON.parse(localStorage.getItem("passwords")) || [];
+    arr.push({ website: site, username: user, password: pass });
+    localStorage.setItem("passwords", JSON.stringify(arr));
+
     showPasswords();
+
+    website.value = "";
+    username.value = "";
+    password.value = "";
 });
